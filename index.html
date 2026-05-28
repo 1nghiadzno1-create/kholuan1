@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Phân Tích Kinh Doanh</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>ADMIN POS</h2>
+        <p class="active">Bảng điều khiển</p>
+        <p>Quản lý kho</p>
+        <p>Báo cáo</p>
+        <p>Khách hàng (AI)</p>
+    </div>
+
+    <div class="main">
+        <h1>Tổng quan hệ thống</h1>
+
+        <div class="card revenue-card">
+            <h3>Tổng doanh thu</h3>
+            <div class="revenue-amount"><span id="totalRevenue">0</span> đ</div>
+        </div>
+
+        <div class="chart-container-grid">
+            <div class="card">
+                <h3>📈 Biểu đồ doanh thu</h3>
+                <canvas id="revenueChart"></canvas>
+            </div>
+            <div class="card">
+                <h3>📊 Top Sản phẩm bán chạy</h3>
+                <canvas id="topProductsChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card form-card">
+            <h3>➕ Nhập hàng / Thêm sản phẩm mới</h3>
+            <div class="input-group">
+                <input type="text" id="pId" placeholder="Mã vạch (VD: 123...)">
+                <input type="text" id="pName" placeholder="Tên sản phẩm">
+                <input type="number" id="pPrice" placeholder="Giá bán">
+                <input type="number" id="pStock" placeholder="Số lượng">
+                <button id="btnSaveProduct">Lưu vào kho</button>
+            </div>
+        </div>
+
+        <div class="card form-card">
+            <h3>⚙️ Cài đặt Mã Voucher VIP</h3>
+            <div class="input-group">
+                <input type="text" id="vCode" placeholder="Mã Voucher (VD: VIP2024,101,123456)">
+                <input type="number" id="vMinSpent" placeholder="Tổng mua tối thiểu (đ)">
+                <input type="number" id="vPercent" placeholder="Phần trăm giảm (%)">
+                <input type="number" id="vMaxDiscount" placeholder="Giới hạn giảm tối đa (đ)">
+                <button id="btnSaveVoucher">Lưu Cấu Hình</button>
+            </div>
+        </div>
+
+        <div class="card form-card" style="border: 1px solid #ef4444; background: rgba(239, 68, 68, 0.05);">
+            <h3 style="color: #ef4444;">⚠️ Khu vực nguy hiểm (Danger Zone)</h3>
+            <div class="input-group">
+                <input type="password" id="adminPassword" placeholder="Nhập mật khẩu xác nhận..."
+                    style="border: 1px solid #ef4444; background: #121212; color: #fff; padding: 10px; border-radius: 8px;">
+                <button id="btnClearHistory"
+                    style="background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer;">Xóa
+                    Toàn Bộ Lịch Sử Doanh Thu</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Tình trạng kho hàng</h3>
+            <table id="productTable">
+                <thead>
+                    <tr>
+                        <th>Mã Vạch</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá bán</th>
+                        <th>Tồn kho</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Danh sách Khách hàng (AI)</h3>
+            <table id="customerTable">
+                <thead>
+                    <tr>
+                        <th>Mã Khách Hàng</th>
+                        <th>Tổng chi tiêu</th>
+                        <th>Số lượng đơn</th>
+                        <th>Xếp hạng</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

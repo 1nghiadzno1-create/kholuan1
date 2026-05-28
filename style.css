@@ -1,0 +1,28 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; display: flex; background-color: #f1f5f9; color: #333; height: 100vh; }
+.sidebar { width: 260px; background-color: #1e293b; color: #fff; padding: 20px 0; }
+.sidebar h2 { text-align: center; color: #38bdf8; margin-bottom: 30px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+.sidebar p { padding: 15px 25px; cursor: pointer; transition: 0.3s; }
+.sidebar p:hover, .sidebar p.active { background-color: #334155; color: #38bdf8; border-left: 4px solid #38bdf8; }
+
+.main { flex: 1; padding: 30px; overflow-y: auto; }
+.card { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }
+.revenue-card { border-left: 6px solid #10b981; }
+.revenue-amount { font-size: 32px; font-weight: bold; color: #10b981; margin-top: 5px; }
+
+/* CSS cho lưới biểu đồ */
+.chart-container-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+.input-group { display: flex; gap: 10px; flex-wrap: wrap; }
+.input-group input { flex: 1; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; }
+#btnSaveProduct { padding: 12px 25px; background: #3b82f6; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+th { background: #f8fafc; font-size: 12px; text-transform: uppercase; color: #64748b; }
+
+canvas { height: 250px !important; }
+
+@media (max-width: 1024px) {
+    .chart-container-grid { grid-template-columns: 1fr; }
+}
